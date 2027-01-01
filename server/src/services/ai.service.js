@@ -38,7 +38,7 @@ const interviewReportSchema = z.object({
     title: z.string().describe("The title of the job for which the interview report is generated"),
 })
 
-async function generateInterviewReport( /* here we need to give params to convert the details to report */) {
+async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
     
     const prompt = `Generate a interview report for a candidate with the following details:
                     Resume ${resume}
@@ -56,10 +56,7 @@ async function generateInterviewReport( /* here we need to give params to conver
         },
     });
 
-   // console.log(JSON.parse(response.output_text))
-    console.dir(JSON.parse(response.output_text), { depth: null });
-
-
+    return JSON.parse(response.output_text);
 }
 
 export default generateInterviewReport;

@@ -2,17 +2,17 @@ import mongoose from "mongoose";
 
 //this is subschema we use in interviewReportSchema
 const technicalQuestionsSchema = new mongoose.Schema({
-    questions: {
+    question: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Technical question is required"]
     },
     intention: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Intention is required"]
     },
     answer: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Answer is required"]
     }
 }, {
     _id: false
@@ -20,17 +20,17 @@ const technicalQuestionsSchema = new mongoose.Schema({
 
 //this is subschema we use in interviewReportSchema
 const behavioralQuestionsSchema = new mongoose.Schema({
-    questions: {
+    question: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Behavioral question is required"]
     },
     intention: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Intention is required"]
     },
     answer: {
         type: String,
-        required: [true, "Technical questions is required"]
+        required: [true, "Answer is required"]
     }
 
 }, {
@@ -62,13 +62,21 @@ const preparationplanSchema = new mongoose.Schema({
         type: String,
         required: [true, "focus is required field"]
     },
-    task: {
+    tasks: [{
         type: String,
-        required: [true, "focus is required field"]
-    }
+        required: [true, "task is required field"]
+    }]
+}, {
+    _id: false
 })
 
 const interviewReportSchema = new mongoose.Schema({
+    title: {
+        type: String,
+    },
+    resume: {
+        type: String,
+    },
     jobDescription: {
         type: String,
     },
@@ -83,8 +91,12 @@ const interviewReportSchema = new mongoose.Schema({
     //here we are using the subschema made above
     technicalQuestions: [technicalQuestionsSchema],
     behavioralQuestions: [behavioralQuestionsSchema],
-    skillgaps: [skillgapsSchema],
-    preparationplan: [preparationplanSchema]
+    skillGaps: [skillgapsSchema],
+    preparationPlan: [preparationplanSchema],
+    user:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }
 }, {
     timestamps: true,
 })
