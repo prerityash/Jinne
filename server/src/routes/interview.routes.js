@@ -17,4 +17,10 @@ function handleResumeUpload(req, res, next) {
 /* authMiddleware.authUser does that it only forwards report if user is logged in! so 1st it authorize the user then do rest work */
 interviewRouter.post("/", authMiddleware.authUser, handleResumeUpload, interviewController.generateInterViewReportController);
 
+// this is to get specific report by id 
+interviewRouter.get("/report/:interviewId", authMiddleware.authUser, handleResumeUpload, interviewController.getInterViewReportByIdController);
+
+//this route is to get all report
+interviewRouter.get("/", authMiddleware.authUser, interviewController.getAllInterviewReportsController)
+
 export default interviewRouter;
