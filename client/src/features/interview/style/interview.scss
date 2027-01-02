@@ -1,0 +1,762 @@
+// Design tokens from Stitch: "Jinne AI Career Copilot" -> "Jinne — Preparation Report"
+$surface: #faf8ff;
+$surface-lowest: #ffffff;
+$surface-low: #f3f3fe;
+$surface-container: #ededf9;
+$on-surface: #191b23;
+$on-surface-variant: #434655;
+$outline-variant: #c3c6d7;
+$primary: #004ac6;
+$primary-container: #2563eb;
+$on-primary: #ffffff;
+$error: #ba1a1a;
+$error-container: #ffdad6;
+$on-error-container: #93000a;
+$tertiary: #943700;
+$tertiary-container: #ffede6;
+$success: #15803d;
+$success-container: #dcfce7;
+$on-success-container: #14532d;
+
+$font-display: "Mulish", sans-serif;
+$font-body: "Instrument Sans", sans-serif;
+$font-mono: "Spline Sans Mono", monospace;
+
+.report-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: $surface;
+    color: $on-surface;
+    font-family: $font-body;
+    -webkit-font-smoothing: antialiased;
+
+    ::selection {
+        background-color: rgba($primary-container, 0.15);
+        color: $primary;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}
+
+// Top workspace bar
+.report-header {
+    width: 100%;
+    border-bottom: 1px solid rgba($outline-variant, 0.5);
+    background-color: rgba($surface-lowest, 0.8);
+    backdrop-filter: blur(8px);
+
+    &__inner {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+.report-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &__logo {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 8px;
+        background-color: $primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    &__name {
+        font-family: $font-display;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: -0.1px;
+        color: $on-surface;
+    }
+
+    &__slash {
+        color: $outline-variant;
+        user-select: none;
+    }
+
+    &__crumb {
+        font-size: 14px;
+        line-height: 20px;
+        color: $on-surface-variant;
+    }
+}
+
+.report-date {
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    color: $on-surface-variant;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    background-color: $surface-lowest;
+    color: $on-surface;
+    border: 1px solid $outline-variant;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    transition: background-color 150ms ease-out;
+
+    &:hover {
+        background-color: $surface-low;
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px $primary;
+    }
+}
+
+// Main report container (overrides global main rule in auth.pages.scss)
+.report-page main.report-main {
+    flex: 1;
+    min-height: auto;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 2rem;
+}
+
+.report-overview {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    &__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 44px;
+        letter-spacing: -0.75px;
+        color: $on-surface;
+        text-wrap: balance;
+    }
+
+    &__subtitle {
+        font-size: 16px;
+        line-height: 24px;
+        color: $on-surface-variant;
+        max-width: 62ch;
+        text-wrap: pretty;
+    }
+}
+
+.report-ready-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    background-color: $success-container;
+    color: $on-success-container;
+    padding: 0.15rem 0.625rem;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+.report-mono {
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    color: $on-surface-variant;
+    font-variant-numeric: tabular-nums;
+}
+
+.report-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background-color: $surface-lowest;
+    border: 1px solid rgba($outline-variant, 0.6);
+    box-shadow: 0 1px 2px rgba(25, 27, 35, 0.05);
+    padding: 1rem 1.5rem;
+}
+
+.report-metric {
+    display: flex;
+    flex-direction: column;
+
+    &--bordered {
+        border-left: 1px solid rgba($outline-variant, 0.4);
+        padding-left: 1rem;
+    }
+
+    &__value {
+        font-family: $font-display;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: $on-surface;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        color: $on-surface-variant;
+    }
+}
+
+// Two-column workspace grid
+.report-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.report-col-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.report-col-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.report-card {
+    border-radius: 16px;
+    background-color: $surface-lowest;
+    border: 1px solid rgba($outline-variant, 0.6);
+    box-shadow: 0 1px 3px rgba(25, 27, 35, 0.05), 0 1px 2px rgba(25, 27, 35, 0.03);
+    display: flex;
+    flex-direction: column;
+
+    &__header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba($outline-variant, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    &__heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        letter-spacing: -0.25px;
+        color: $on-surface;
+    }
+
+    &__desc {
+        font-size: 13px;
+        line-height: 18px;
+        color: $on-surface-variant;
+    }
+}
+
+// Segmented question tabs
+.report-tabs {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    background-color: $surface-low;
+    border: 1px solid rgba($outline-variant, 0.5);
+    padding: 0.25rem;
+    flex-shrink: 0;
+}
+
+.report-tab {
+    border: none;
+    border-radius: 4px;
+    padding: 0.375rem 0.75rem;
+    background: transparent;
+    color: $on-surface-variant;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+
+    &:hover {
+        color: $on-surface;
+    }
+
+    &.is-active {
+        background-color: $surface-lowest;
+        color: $on-surface;
+        box-shadow: 0 1px 2px rgba(25, 27, 35, 0.08);
+    }
+
+    &:active {
+        transform: none;
+    }
+}
+
+// Questions list
+.report-questions {
+    display: flex;
+    flex-direction: column;
+}
+
+.report-question {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    & + .report-question {
+        border-top: 1px solid rgba($outline-variant, 0.4);
+    }
+
+    &__head {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: -0.1px;
+        color: $on-surface;
+        text-wrap: pretty;
+    }
+}
+
+.report-badge {
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    color: $primary;
+    background-color: $surface-low;
+    border: 1px solid rgba($outline-variant, 0.5);
+    border-radius: 8px;
+    padding: 0.15rem 0.5rem;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.report-intention {
+    border-radius: 8px;
+    background-color: rgba($surface-low, 0.6);
+    border: 1px solid rgba($outline-variant, 0.4);
+    padding: 0.625rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: $on-surface-variant;
+
+    svg {
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 18px;
+        color: $on-surface-variant;
+
+        strong {
+            color: $on-surface;
+            font-weight: 600;
+        }
+    }
+}
+
+.report-answer-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.report-toggle-btn {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: $primary;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    transition: color 150ms ease-out;
+
+    &:hover {
+        color: $primary-container;
+    }
+
+    &:focus-visible {
+        outline: none;
+        text-decoration: underline;
+    }
+
+    &:active {
+        transform: none;
+    }
+}
+
+.report-answer-box {
+    border-radius: 8px;
+    background-color: $surface-lowest;
+    border: 1px solid rgba($outline-variant, 0.6);
+    padding: 0.75rem 1rem;
+
+    p {
+        font-size: 14px;
+        line-height: 20px;
+        color: $on-surface;
+        text-wrap: pretty;
+    }
+}
+
+// Preparation plan
+.report-progress-pill {
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    color: $on-surface-variant;
+    font-variant-numeric: tabular-nums;
+    background-color: $surface-low;
+    border: 1px solid rgba($outline-variant, 0.5);
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    flex-shrink: 0;
+}
+
+.report-day-tabs {
+    padding: 1rem 1.5rem 0.75rem;
+    border-bottom: 1px solid rgba($outline-variant, 0.4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.report-day-tab {
+    border: none;
+    border-radius: 8px;
+    padding: 0.375rem 0.75rem;
+    background-color: $surface-low;
+    color: $on-surface-variant;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    cursor: pointer;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+
+    &:hover {
+        color: $on-surface;
+    }
+
+    &.is-active {
+        background-color: $primary;
+        color: $on-primary;
+    }
+
+    &:active {
+        transform: none;
+    }
+}
+
+.report-day-panel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        color: $on-surface;
+    }
+}
+
+.report-day-kicker {
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    color: $primary;
+}
+
+.report-task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.report-task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    border-radius: 8px;
+    border: 1px solid rgba($outline-variant, 0.5);
+    padding: 0.75rem;
+    transition: background-color 150ms ease-out;
+
+    &:hover {
+        background-color: rgba($surface-low, 0.4);
+    }
+}
+
+.report-checkbox {
+    margin-top: 0.15rem;
+    width: 1rem;
+    height: 1rem;
+    accent-color: $primary;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.report-task-label {
+    font-size: 14px;
+    line-height: 20px;
+    color: $on-surface;
+    cursor: pointer;
+    text-wrap: pretty;
+
+    &.is-checked {
+        color: $on-surface-variant;
+        text-decoration: line-through;
+    }
+}
+
+// Sidebar cards
+.report-side-card {
+    padding: 1.5rem;
+    gap: 1rem;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        color: $on-surface;
+    }
+}
+
+.report-score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+
+    &__value {
+        font-family: $font-display;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 44px;
+        letter-spacing: -0.75px;
+        color: $on-surface;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+        font-size: 13px;
+        line-height: 18px;
+        color: $on-surface-variant;
+    }
+}
+
+.report-progressbar {
+    width: 100%;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: $surface-container;
+    overflow: hidden;
+
+    &__fill {
+        height: 100%;
+        border-radius: 9999px;
+        background-color: $primary;
+        transition: width 300ms ease-out;
+    }
+}
+
+.report-gap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.report-gap-item {
+    border-radius: 8px;
+    border: 1px solid rgba($outline-variant, 0.5);
+    background-color: rgba($surface-low, 0.4);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    &__kicker {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: $on-surface-variant;
+    }
+
+    &__skill {
+        font-size: 14px;
+        line-height: 20px;
+        color: $on-surface;
+        text-wrap: pretty;
+    }
+}
+
+.report-severity {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 0.125rem 0.5rem;
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 16px;
+    border: 1px solid rgba($outline-variant, 0.6);
+
+    &--low {
+        background-color: $surface-container;
+        color: $on-surface-variant;
+    }
+
+    &--medium {
+        background-color: $tertiary-container;
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.25);
+    }
+
+    &--high {
+        background-color: $error-container;
+        color: $on-error-container;
+        border-color: rgba($error, 0.25);
+    }
+}
+
+// Responsive layout
+@media (max-width: 1024px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .report-overview {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-metrics {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .report-header__inner {
+        padding: 0 1rem;
+    }
+
+    .report-date {
+        display: none;
+    }
+
+    .report-page main.report-main {
+        padding: 2rem 1rem;
+    }
+
+    .report-overview__title {
+        font-size: 28px;
+        line-height: 34px;
+        letter-spacing: -0.5px;
+    }
+
+    .report-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
